@@ -68,7 +68,7 @@ lazy_static::lazy_static! {
     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
     pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
+    pub static ref APP_NAME: RwLock<String> = RwLock::new("KahelpDesk".to_owned());
     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
@@ -113,8 +113,27 @@ const CHARS: &[char] = &[
     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
 ];
 
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
+// kahelp!Desk: servidor, chave publica e API entram na compilacao.
+// O build.rs deste crate valida os valores; o release falha se algum faltar.
+const fn kahelp_build_value(value: Option<&'static str>) -> &'static str {
+    match value {
+        Some(value) => value,
+        None => "",
+    }
+}
+pub const DISPLAY_NAME: &str = "kahelp!Desk";
+pub const BRAND_VERSION: &str = "1.5.5-1";
+pub const SOURCE_CODE_URL: &str = "https://github.com/kahelpdev/kahelpdesk";
+pub const UPSTREAM_UPDATER_ENABLED: bool = false;
+pub const UPSTREAM_CUSTOM_CLIENT_ENABLED: bool = false;
+pub const RENDEZVOUS_SERVERS: &[&str] = &[kahelp_build_value(option_env!("RENDEZVOUS_SERVER"))];
+pub const RS_PUB_KEY: &str = kahelp_build_value(option_env!("RS_PUB_KEY"));
+pub const API_SERVER: &str = kahelp_build_value(option_env!("API_SERVER"));
+#[cfg(not(debug_assertions))]
+const _: () = assert!(
+    !RENDEZVOUS_SERVERS[0].is_empty() && !RS_PUB_KEY.is_empty() && !API_SERVER.is_empty(),
+    "Defina RENDEZVOUS_SERVER, RS_PUB_KEY e API_SERVER para compilar em release"
+);
 
 pub const RENDEZVOUS_PORT: i32 = 21116;
 pub const RELAY_PORT: i32 = 21117;

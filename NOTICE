@@ -1,0 +1,36 @@
+kahelp!Desk
+Versão 1.5.5-1, baseada no RustDesk 1.5.5
+
+Modificado por Kahelp em 2026-12-19. Ver CHANGES.md.
+
+kahelp!Desk é baseado no RustDesk, software livre licenciado sob a AGPL-3.0.
+Este produto foi modificado pela Kahelp e não é afiliado, patrocinado ou
+endossado pelos autores do RustDesk.
+
+Copyright (c) Purslane Tech Pte. Ltd. e demais autores do RustDesk.
+Copyright (c) 2026 Kahelp, somente sobre as modificações.
+
+Licença
+-------
+Este programa é software livre: você pode redistribuí-lo e modificá-lo sob os
+termos da GNU Affero General Public License, versão 3. O texto completo está no
+arquivo LICENCE.
+
+Este programa é distribuído SEM QUALQUER GARANTIA, inclusive as garantias
+implícitas de comercialização ou de adequação a uma finalidade. Garantia e
+suporte pagos, quando contratados, são oferecidos apenas pela Kahelp.
+
+Código-fonte
+------------
+O código correspondente a esta versão, com scripts de build e submódulos, está em:
+https://github.com/kahelpdev/kahelpdesk
+
+Projeto original: https://github.com/rustdesk/rustdesk
+Dúvidas de licença: licencas@kahelpdesk.com.br
+
+Componente hbb_common
+---------------------
+A cópia de libs/hbb_common também foi modificada. A auditoria desta versão não
+encontrou arquivo de licença na raiz daquele repositório. Os avisos originais
+foram mantidos e a situação deve ser esclarecida com os autores.
+Projeto original: https://github.com/rustdesk/hbb_common
